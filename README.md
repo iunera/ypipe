@@ -1,4 +1,4 @@
-# YPipe — The Sovereign Local-First Neuro-Symbolic AI Platform
+# YPipe — The Sovereign Local-First Neuro-Symbolic (Neurosymbolic) AI Platform
 
 [![Neuro-Symbolic AI](https://img.shields.io/badge/Engine-Neuro--Symbolic_AI-C7123A?style=for-the-badge)](https://ypipe.com)
 [![Java Compatible](https://img.shields.io/badge/Platform-Java_Enterprise-38E7C1?style=for-the-badge)](https://iunera.com)
@@ -7,7 +7,7 @@
   <img src="assets/logo-animation.svg" alt="YPipe Logo Animation" width="180">
 </p>
 
-**[YPipe](https://ypipe.com) is the Sovereign Local-First Neuro-Symbolic AI Platform built for real data workflows, not just chat—with every model and MCP runtime bundled out of the box.** Compact local models often struggle with multi-step tool calling and strict policies on their own; wrapped in the **Neuro-Symbolic ypipe Manifold Engine**, compact `800M`–`32B` local models reliably execute structured workflows—autonomously chaining **MCP** tools, asking when required inputs are missing, keeping multi-turn sessions lightweight, and enforcing verifiable safety rules on standard CPUs and GPUs without a cloud API. Combine 1-click **MCP Couplings**, declarative **KnowledgePipes** RAG over private documents and live SQL, and visual multi-modal **SmartPipes** (speech, Vision OCR, image generation), then publish them in one click as web forms or REST webhooks—100% inside your own hardware boundary.
+**[YPipe](https://ypipe.com) is the Sovereign Local-First Neuro-Symbolic AI Platform (neurosymbolic AI) built for real data workflows, not just chat.** Wrapped in the deterministic **ypipe Manifold Engine**, compact `800M`–`32B` local models reliably chain **MCP** tools, ask when required inputs are missing, and enforce verifiable safety rules on standard CPUs and GPUs—without a cloud API. Combine 1-click **MCP Couplings**, declarative **KnowledgePipes** RAG over private documents and live SQL, and visual multi-modal **SmartPipes** (speech, Vision OCR, image generation), then publish them as web forms or REST webhooks—100% local and on-premise, with every model and MCP runtime bundled out of the box.
 
 > **Note:** YPipe is the successor to **Data-Philter**. The legacy Data-Philter documentation and codebase are archived in [archive/data-philter/README.md](archive/data-philter/README.md).
 
@@ -25,10 +25,27 @@ jbang --fresh ypipe@iunera/ypipe
 ### Download Desktop Client — Community Edition
 Grab the free Community Edition binaries for your OS at **[ypipe.com](https://ypipe.com)** or download them directly from **[GitHub Releases](https://github.com/iunera/ypipe/releases)** *(for Enterprise Edition & custom rollouts, [contact our architecture team](#skip-the-learning-curve))*:
 
-*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.exe) | [AppImage (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.zip)
+*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.exe) | [Portable (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.zip)
 *   **macOS:** [Disk Image (.dmg — Apple Silicon)](https://github.com/iunera/ypipe/releases/download/macos/v2.0.1/ypipe-2.0.1-macos-arm64.dmg)
 *   **Linux:** [Package (.tar.gz — amd64 / x64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-x64.tar.gz) | [Package (.tar.gz — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-arm64.tar.gz) | [Ubuntu (.deb — amd64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_amd64.deb) | [Ubuntu (.deb — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_arm64.deb)
 *   **Any (Java):** [Executable (.jar — Cross-Platform)](https://github.com/iunera/ypipe/releases/download/jar/v2.0.1/ypipe-2.0.1.jar)
+
+---
+
+## Neuro-Symbolic AI (Neurosymbolic AI) — How YPipe Works
+
+Pure LLMs are statistical next-token predictors, not logic engines—scaling parameters alone does not make them deterministic. YPipe's **neuro-symbolic AI** architecture splits the job: compact local neural models (`800M`–`32B`) turn messy text, audio, and images into typed symbols, and the **ypipe Manifold Engine** reasons over explicit entities, semantic relations, domain ontologies, and precondition rules on the CPU—before any tool runs or any answer reaches the user.
+
+| Standard Standalone LLMs | YPipe 2.0 · Neuro-Symbolic Manifold Engine |
+| :--- | :--- |
+| ✕ **Tool-calling loops & silent guesses** — invents missing IDs or parameters | ✓ **Reliable MCP chains at 800M+** — discovers schemas, chains queries, and asks when inputs are missing (Safe Abstention) |
+| ✕ **Context drift** — long sessions quietly lose earlier constraints | ✓ **Consistent multi-turn memory** — domain facts and active rules persist on everyday laptops |
+| ✕ **Fragile prompt-only rules** — policies break under rephrasing | ✓ **Live conversational rule learning** — plain-English rules enforced immediately |
+| ✕ **Black-box outputs** — no verifiable reasoning | ✓ **Grounded & explainable** — Fact Guard and step-by-step proof traces |
+
+**Proof:** On BFCL V4, Qwen 3.5 `0.8B` jumps from **19.62% → 79.17%** tool-calling accuracy with the Manifold Engine — [reproducible benchmarks](https://ypipe.com/benchmarks/) · [live demo video](https://youtu.be/PCb2k9RXb0I).
+
+**Learn more:** [Neuro-Symbolic AI Platform](https://ypipe.com/neuro-symbolic-ai/) · [Deutsch: Neurosymbolische KI (neuro-symbolische KI)](https://ypipe.com/de/neurosymbolische-ki/) · [What Is Neuro-Symbolic AI?](https://www.iunera.com/kraken/machine-learning-ai/what-is-neuro-symbolic-ai/) · [Neural vs. Symbolic vs. Neuro-Symbolic AI](https://www.iunera.com/kraken/uncategorized/neural-vs-symbolic-vs-neuro-symbolic-ai/)
 
 ---
 
@@ -37,14 +54,14 @@ Grab the free Community Edition binaries for your OS at **[ypipe.com](https://yp
 We believe local AI should be accessible, secure, and easy to use. YPipe brings the power of offline models directly to your local and on-premise hardware—enabling every business to orchestrate private agentic workflows, securely dock with legacy systems and databases, and execute complex automations with absolute data sovereignty.
 
 <p align="center">
-  <a href="https://youtu.be/w5pob6jJ8N0">
-    <img src="https://img.youtube.com/vi/w5pob6jJ8N0/maxresdefault.jpg" alt="Watch YPipe Platform Overview on YouTube" width="760">
+  <a href="https://youtu.be/e5wJbm9GQV0">
+    <img src="https://img.youtube.com/vi/e5wJbm9GQV0/maxresdefault.jpg" alt="Watch Full-Stack Neuro-Symbolic Local AI at 800M on YouTube" width="760">
   </a>
   <br>
-  <em>Click to watch the YPipe Platform Overview on YouTube</em>
+  <em>Click to watch Full-Stack Neuro-Symbolic Local AI at 800M: Deterministic Rules, Fact Guard &amp; BFCL V4 on YouTube</em>
 </p>
 
-* **[Platform Overview — YPipe Sovereign Local-First AI Platform](https://youtu.be/w5pob6jJ8N0)**
+* **[Full-Stack Neuro-Symbolic Local AI at 800M — Deterministic Rules, Fact Guard & BFCL V4](https://youtu.be/e5wJbm9GQV0)**
 * **[Neuro-Symbolic Local AI, Everywhere — Supported Hardware & OS Showcase](https://youtu.be/4ndYaeDWuas)**
 * **[ypipe Manifold Engine — 800M Qwen 3.5 Tool Calling & Safety Guardrails](https://youtu.be/PCb2k9RXb0I)**
 * **[SmartPipes Workflows — Visual Multi-Model Pipelines (Whisper, Vision OCR & Webhooks)](https://youtu.be/HbvZdx6Jq7g)**
@@ -57,14 +74,10 @@ We believe local AI should be accessible, secure, and easy to use. YPipe brings 
 Uniting **Neuro-Symbolic AI** with the **ypipe Manifold Engine**, multi-modal **SmartPipes**, local **KnowledgePipes RAG**, 1-click **MCP Couplings**, and bundled runtimes in the **Engine Foundry**—all in one sovereign client at **[ypipe.com](https://ypipe.com)**.
 
 ### 1. Chat & Neuro-Symbolic ypipe Manifold Engine
-Powered by **Neuro-Symbolic AI**, the **ypipe Manifold Engine** takes the lead over compact local models (starting at 800M parameters) so standard Intel Core, AMD Ryzen, and Apple Silicon laptops execute complex multi-step tool chains and domain guardrails deterministically.
+The [neuro-symbolic](#neuro-symbolic-ai-neurosymbolic-ai--how-ypipe-works) **ypipe Manifold Engine** takes the lead over compact local models (starting at 800M parameters) so standard Intel Core, AMD Ryzen, and Apple Silicon laptops execute complex multi-step tool chains and domain guardrails deterministically.
 
-*   **Autonomous Chained Multi-Step Tool Calling:** Unlocks reliable MCP tool calling and autonomous multi-step chaining at the 800M scale—discovering database schemas and chaining consecutive SQL queries or diagnostics in a single turn.
-*   **Safe Abstention & Grounded Answers:** Prevents silent parameter guessing when required inputs are missing and keeps responses aligned with verified data and tool outputs.
-*   **Consistent Multi-Turn Memory:** Preserves domain facts and active rules reliably across long sessions with a low memory footprint on standard laptops.
-*   **Explainable Safety & Policy Guardrails:** Enforce WHO ATC clinical contraindications, cumulative posology limits, and multi-criteria enterprise policies with step-by-step reasoning traces.
-*   **Live Conversational Rule Learning:** Teach YPipe operational rules in plain English directly in chat; the Manifold Engine extracts, deduplicates, and enforces them immediately.
-*   **Auto-Gear Hardware Optimization:** Inspects CPU, RAM, and GPU topology to recommend and switch between fast compact models and deep reasoning models automatically.
+*   **Autonomous Chained Multi-Step Tool Calling:** Reliable MCP tool calling at the 800M scale—discovering database schemas and chaining consecutive SQL queries or diagnostics in a single turn.
+*   **Explainable Safety & Policy Guardrails:** Enforce multi-criteria enterprise policies with step-by-step reasoning traces—shown, for example, in a clinical demo scenario with WHO ATC contraindication and cumulative dosage rules (not a medical device; not intended for diagnostic or therapeutic decisions).
 
 ### 2. SmartPipes Multi-Model Workflows
 Visually chain local speech-to-text (STT), text-to-speech (TTS), image recognition & Vision OCR, image generation, compact LLMs, JavaScript validators, and KnowledgePipes RAG sinks—with one-click publishing.
@@ -83,7 +96,7 @@ A clean, composable three-layer RAG architecture separating database credentials
 *   **Continuous SmartPipe RAG Sinks:** Automatically chunk, embed, and index new meeting transcripts or ward-round notes into your KnowledgePipe Store at the end of every workflow.
 
 ### 4. Two-Part MCP Couplings Solution
-YPipe solves both halves of the Model Context Protocol challenge: zero-configuration runtimes for business users, and deterministic tool governance for compact local models.
+As a [local MCP platform](https://ypipe.com/local-mcp-platform/), YPipe solves both halves of the Model Context Protocol challenge: zero-configuration runtimes for business users, and deterministic tool governance for compact local models.
 
 *   **1. Bundled Node.js, Python (`uv`) & JBang Runtimes:** Install 17+ MCP blueprints (SQLite, PostgreSQL, MariaDB, ClickHouse, chDB, Apache Druid, Gmail, Custom Email, GitHub, Filesystem, Brave) with zero terminal setup.
 *   **2. Fine-Grained Tool Control & Description Tuning:** Disable unneeded tools, rename operations, and refine tool descriptions visually so compact models never get lost in noisy schemas.
@@ -107,7 +120,7 @@ Everything else you need to take local AI from a laptop desktop client to a sove
 *   **Auto-Gear & Intelligent Model Switchboard:** Don't force a massive, slow model to do a simple task. YPipe acts as an intelligent switchboard where **Auto-Gear** matches each job—Vision OCR on CPU, Whisper speech transcription, SQL generation, or synthesis—to the fastest compact local model, saving compute and latency.
 *   **Visual Prototyping to GitOps (`.ypipe` YAML):** Bridge business domain experts and IT/DevOps. Business users design and test workflows visually on desktop or Web Mode, while every resource serializes to declarative Kubernetes-style **`.ypipe` YAML** manifests for Git versioning and automated deployment.
 *   **Free, Enterprise Java & Cross-Platform:** No fragile Python dependency hell—built on rock-solid **Enterprise Java** that fits right into corporate IT setups. Completely free to download and run across Windows, macOS, Linux, or any JVM with curated models ready out of the box.
-*   **EU AI Act Article 12 Tamper-Evident Audit Trail:** Cryptographically chained execution logs, untruncated run histories, and configurable retention policies provide verifiable plausibility and compliance—ready for regulated healthcare, finance, public sector, and industrial environments.
+*   **EU AI Act Article 12 Tamper-Evident Audit Trail:** Cryptographically chained execution logs, untruncated run histories, and configurable retention policies support EU AI Act Article 12 record-keeping obligations—built for regulated healthcare, finance, public sector, and industrial environments.
 
 ---
 
@@ -140,6 +153,11 @@ YPipe ships self-contained native inference engines (`llama.cpp`, `whisper.cpp`,
 *   **[How-To Guides Index](docs/howtos.md)** — Step-by-step guides for models, MCP couplings, and workflows.
 *   **[KnowledgePipes Architecture & User Guide](docs/knowledgepipes-overview.md)** — Deep dive into Stores, Contexts, and Assets.
 *   **[Headless & Server Deployment Guide](docs/HEADLESS.md)** — Running YPipe headlessly via CLI, systemd, Docker, and Kubernetes.
+*   **[Neuro-Symbolic AI Platform Hub](https://ypipe.com/neuro-symbolic-ai/)** ([Deutsch: Neurosymbolische KI](https://ypipe.com/de/neurosymbolische-ki/)) — Deep dive into the neuro-symbolic `ypipe Manifold Engine`, Safe Abstention, and ontology grounding.
+*   **[Local MCP Platform & Couplings](https://ypipe.com/local-mcp-platform/)** ([Deutsch: Lokale MCP-Plattform](https://ypipe.com/de/lokale-mcp-plattform/)) — Bundled Node.js, Python (`uv`), and Java (`JBang`) MCP runtimes with zero cloud SQL row egress.
+*   **[Reproducible Neuro-Symbolic Benchmarks](https://ypipe.com/benchmarks/)** ([Deutsch: Benchmarks](https://ypipe.com/de/benchmarks/)) — BFCL V4 tool-calling (800M jumping 19.62% → 79.17%) and 22 ms CPU INT8 ONNX Schema.org JSON-LD extraction.
+*   **[AI Agent, MCP & EU AI Act Readiness Scorecard](https://ypipe.com/scorecard/)** ([Deutsch](https://ypipe.com/de/scorecard/)) — Free 60-second browser-local governance check.
+*   **[Free Text-to-Schema.org JSON-LD Extractor](https://ypipe.com/tools/json-ld-extractor/)** — In-browser neuro-symbolic extraction with an INT8 ONNX GLiNER model.
 
 ---
 
@@ -149,22 +167,9 @@ Move beyond generic chatbots and bring sovereign **Local AI** into your core bus
 
 *   **Tailored Local AI Rollout:** We match the right compact local models to your existing CPUs and GPUs, engineer Neuro-Symbolic Manifold rules, and set up headless or on-premise YPipe deployments.
 *   **Custom Enterprise MCP Servers:** We design and build production-hardened [MCP servers](https://www.iunera.com/enterprise-mcp-server-development/)—with SSO/OAuth 2.0, permission checks, and enterprise semantics—so local AI agents safely execute business functions.
-*   **Legacy & Big Data Integration:** We bridge YPipe and KnowledgePipes RAG with your internal SQL databases, SAP, Apache Druid time-series clusters, and private document silos—100% GDPR-compliant and offline.
+*   **Legacy & Big Data Integration:** We bridge YPipe and KnowledgePipes RAG with your internal SQL databases, SAP, Apache Druid time-series clusters, and private document silos—fully offline, supporting GDPR-compliant processing because data never leaves your infrastructure.
 
 **[Talk to Our Local AI Architects (`contact@iunera.com`)](mailto:contact@iunera.com)** | **[Visit iunera.com →](https://www.iunera.com/)**
-
----
-
-## You Know Our Tech From
-
-YPipe is developed and maintained by **[iunera](https://www.iunera.com)**, the team behind industry-recognized platforms and projects:
-
-*   **[Druid MCP Server](https://github.com/iunera/druid-mcp-server):** Intelligent Apache Druid management through natural language.
-*   **[Fahrbar20](https://www.iunera.com/kraken/big-data-examples/how-nfts-and-ai-can-solve-public-transport-challenges/):** NFTs and AI solving public transport challenges.
-*   **[Tracking, Prediction and Analytics](https://www.iunera.com/kraken/big-data-examples/third-party-data-geotracking-coronavirus/):** Insights from Covid pandemic tracking apps.
-*   **[AI Social Altcoin Analytics](https://www.youtube.com/watch?v=4tv_L7W76b8):** AI-powered altcoin trends and tweetbot.
-*   **[AI Analytics of German Federal Election](https://www.iunera.com/kraken/projects/baden-tv-interview-dr-frey-bundestagswahlanalyse/):** In-depth election analysis powered by AI.
-*   **[License-Token](https://www.license-token.com/):** Secure open-source funding through AI and NFTs.
 
 ---
 
@@ -176,6 +181,8 @@ YPipe is developed and maintained by **[iunera](https://www.iunera.com)**, the t
 *   **Proprietary Rights:** All rights, title, and interest in and to the software (including the **ypipe Manifold Engine** and underlying orchestration architecture) remain the exclusive property of **iunera** and the respective developers.
 *   **Restrictions:** Redistribution, modification, or decompilation of the YPipe binaries is strictly prohibited without express written consent from iunera.
 *   **Future Licensing:** iunera reserves the right to introduce commercial licensing tiers or modified terms of use as the project evolves toward full production release.
+
+**Regulatory Notice:** YPipe is not a medical device within the meaning of Regulation (EU) 2017/745 (MDR). Clinical examples in this README and on ypipe.com are demo scenarios and are not intended for diagnostic or therapeutic decisions.
 
 For custom licensing or white-label integration requests, please **[Contact our Architectural Team](mailto:contact@iunera.com)**.
 
