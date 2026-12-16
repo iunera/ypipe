@@ -21,24 +21,24 @@ When validating or inspecting the detailed tool list of an MCP server with Gemin
 
 ## File Naming and Location
 
-Each file must be named after the blueprint it defines, matching its metadata name:
+Each file must be named after the blueprint it defines, matching its `metadata.name` (using the `.mcpblueprint.ypipe` extension):
 
 ```
-McpIntegrationBlueprints/<name>.ypipe
+McpIntegrationBlueprints/<name>.mcpblueprint.ypipe
 ```
 
-Example: `browser.ypipe`, `nextcloud.ypipe`, `druid.ypipe`
+Example: `browser.mcpblueprint.ypipe`, `nextcloud.mcpblueprint.ypipe`, `druid.mcpblueprint.ypipe`
 
 ### Storage Locations
 
-1. **Classpath Predefined Templates**: Read-only blueprints packaged inside the application classpath at `predefined/blueprints/`.
+1. **Classpath Predefined Templates**: Read-only blueprints packaged inside the application classpath at `predefined/blueprints/` and synced to [`McpIntegrationBlueprints/`](https://github.com/iunera/ypipe/tree/main/McpIntegrationBlueprints) in the public repository.
 2. **Workspace Catalog (User Repositories)**: Blueprints imported or created by the user are stored in the local workspace directory:
    ```
-   ${ypipe.data}/repos/<namespace>/<name>.ypipe
+   ${ypipe.data}/workspace/repos/<namespace>/<name>.mcpblueprint.ypipe
    ```
 3. **Workspace System Overrides**: Customized properties for system-level predefined templates are stored at:
    ```
-   ${ypipe.data}/systemoverrides/<name>.ypipe
+   ${ypipe.data}/workspace/systemoverrides/<name>.mcpblueprint.ypipe
    ```
 
 ---
@@ -48,8 +48,7 @@ Example: `browser.ypipe`, `nextcloud.ypipe`, `druid.ypipe`
 All blueprint files must match the **Kubernetes Custom Resource** (CR) inspired schema definition modeled by the `com.iunera.ypipe.domain.mcp` records:
 
 ```yaml
----
-apiVersion: "mcp.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: "McpIntegrationBlueprint"
 metadata:
   name: "browser"
@@ -57,6 +56,7 @@ metadata:
 spec:
   displayName: "Web Browser"
   description: "A browser automation and web scraping server based on Playwright."
+  source: "https://github.com/microsoft/playwright-mcp"
   
   # 1. Variables schema
   configurationSchema:
@@ -77,6 +77,7 @@ spec:
       KEY: "${VAR_NAME}"
     url: null
     headers: null
+    binaryDownloads: null
 
   # 3. Disabled tools list
   disabledTools:
@@ -118,7 +119,7 @@ spec:
 
 | Field | Required | Type | Description |
 |---|---|---|---|
-| `apiVersion` | ✅ Yes | `String` | API version of the schema, typically `"mcp.ypipe.com/v1"`. |
+| `apiVersion` | ✅ Yes | `String` | Uniform YPipe schema version: `"ypipe.com/v2"`. |
 | `kind` | ✅ Yes | `String` | Must be `"McpIntegrationBlueprint"` for blueprints. |
 | `metadata` | ✅ Yes | `Object` | Object containing resource identifiers (`name`, `namespace`). |
 | `spec` | ✅ Yes | `Object` | The core blueprint specification matching `McpIntegrationBlueprintSpec`. |
@@ -136,8 +137,9 @@ spec:
 |---|---|---|---|
 | `displayName` | ❌ Optional | `String` | User-friendly label shown in the UI. |
 | `description` | ❌ Optional | `String` | Human-friendly description of what this server provides. |
+| `source` | ❌ Optional | `String` | Upstream repository or documentation URL of the MCP server. |
 | `configurationSchema` | ❌ Optional | `Map<String, PropertyDefinition>` | Declarative config variables representing inputs needed to provision this server. |
-| `mcpConfig` | ✅ Yes | `McpConfig` | Configuration details specifying how to boot the MCP server client. |
+| `mcpConfig` | ✅ Yes | `McpConfig` | Configuration details specifying how to boot the MCP server client (including `type`, `command`, `args`, `env`, `url`, `headers`, and optional per-platform `binaryDownloads` archive URLs). |
 | `disabledTools` | ❌ Optional | `List<String>` | List of tool names to block entirely from the model. |
 | `suggestions` | ❌ Optional | `List<Suggestion>` | Declarative suggestions to bootstrap user prompts in the chat UI. Supports `${metadata.name}` and variable substitution. |
 | `tools` | ❌ Optional | `Map<String, ToolOverride>` | Tool description enrichments and parameter adjustments. |

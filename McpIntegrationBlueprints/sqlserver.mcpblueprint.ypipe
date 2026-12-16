@@ -1,4 +1,4 @@
-apiVersion: "mcp.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: "McpIntegrationBlueprint"
 metadata:
   name: "sqlserver"

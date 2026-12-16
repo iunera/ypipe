@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: sd-v1-5-pruned-emaonly

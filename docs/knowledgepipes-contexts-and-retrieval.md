@@ -32,7 +32,7 @@ sequenceDiagram
 ## 2. Manifest Specification
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeContext
 metadata:
   name: corporate-engineering-knowledge
@@ -48,12 +48,14 @@ spec:
   filterSchema:
     department:
       type: string
+      query: true
       displayName: "Engineering Sub-team"
       description: "Department filter applied during similarity search"
       enableSuggest: true
-      suggestQuery: "ENGINEERING|INFRASTRUCTURE|SECURITY|DATA_PLATFORM"
+      suggestions: "ENGINEERING|INFRASTRUCTURE|SECURITY|DATA_PLATFORM"
     minScore:
       type: number
+      query: true
       displayName: "Minimum Relevance Score"
       description: "Cosine similarity threshold between 0.0 and 1.0"
 ```

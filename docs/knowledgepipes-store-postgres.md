@@ -46,7 +46,7 @@ CREATE INDEX IF NOT EXISTS idx_vector_store_hnsw
 ## 3. Manifest Example: `PGVECTOR` Store
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeStore
 metadata:
   name: corporate-pgvector-store
@@ -55,7 +55,7 @@ spec:
   displayName: "Corporate PostgreSQL Vector Store"
   description: "Enterprise knowledge repository running on PostgreSQL pgvector with HNSW cosine search."
   adapterType: PGVECTOR
-  embeddingModel: nomic-embed-text
+  embeddingModel: default
   physicalTarget:
     schemaName: public
     tableName: vector_store
@@ -69,18 +69,18 @@ spec:
     distanceType: COSINE
   ingestionConfig:
     enableChunkIngestion: true
-    chunkSize: 500
-    chunkOverlap: 50
     ingestionQueryTemplate: "INSERT INTO ${schemaName}.${tableName} (id, content, metadata, embedding) VALUES ('${chunk_id}', '${content}', '${metadata_json}', '${embedding_blob}')"
-  retrievalQueryTemplate: "SELECT id, content, metadata, 1 - (embedding <=> :query_vector) AS score FROM ${schemaName}.${tableName} WHERE (${department} == '' OR metadata->>'department' = '${department}') ORDER BY embedding <=> :query_vector LIMIT 10"
+  retrievalQueryTemplate: "SELECT id, content, metadata, 1 - (embedding <=> :query_vector) AS score FROM ${schemaName}.${tableName} WHERE ('${department}' = '' OR metadata->>'department' = '${department}') ORDER BY embedding <=> :query_vector LIMIT 10"
   filterSchema:
     department:
       type: string
+      query: true
+      ingestion: true
       displayName: "Department Filter"
       description: "Filter chunks by departmental ownership (e.g., ENGINEERING, FINANCE, HR)"
       defaultValue: ""
       enableSuggest: true
-      suggestQuery: "ENGINEERING|FINANCE|HR|LEGAL|OPERATIONS"
+      suggestions: "ENGINEERING|FINANCE|HR|LEGAL|OPERATIONS"
 ```
 
 ---
@@ -90,7 +90,7 @@ spec:
 For traditional relational databases where embeddings are not used, use `POSTGRESQL_RELATIONAL`:
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeStore
 metadata:
   name: corporate-postgres-relational
@@ -105,14 +105,18 @@ spec:
     datasourceUrl: "jdbc:postgresql://localhost:5432/postgres"
     datasourceUser: "postgres"
     datasourcePassword: "password"
+  ingestionConfig:
+    enableChunkIngestion: false
   retrievalQueryTemplate: "SELECT employee_id, full_name, role, department, salary, hire_date FROM ${schemaName}.${tableName} WHERE department = '${department}' AND status = 'ACTIVE' LIMIT 20"
   filterSchema:
     department:
       type: string
+      query: true
+      ingestion: false
       displayName: "Department"
       defaultValue: "ENGINEERING"
       enableSuggest: true
-      suggestQuery: "ENGINEERING|SALES|MARKETING|SUPPORT"
+      suggestions: "ENGINEERING|SALES|MARKETING|SUPPORT"
 ```
 
 ---

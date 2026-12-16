@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS PUBLIC.local_knowledge (
 ## 3. Manifest Example: `EMBEDDED_H2` Store
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeStore
 metadata:
   name: local-knowledge
@@ -49,7 +49,7 @@ spec:
   displayName: "Local Embedded Knowledge Store"
   description: "Self-contained local vector store backed by dynamic H2 table persistence."
   adapterType: EMBEDDED_H2
-  embeddingModel: nomic-embed-text
+  embeddingModel: default
   physicalTarget:
     schemaName: PUBLIC
     tableName: local_knowledge
@@ -60,23 +60,25 @@ spec:
     distanceType: COSINE
   ingestionConfig:
     enableChunkIngestion: true
-    chunkSize: 500
-    chunkOverlap: 50
-    ingestionQueryTemplate: "INSERT_CHUNK(chunk_id='${chunk_id}', content='${content}', embedding='${embedding_blob}')"
+    ingestionQueryTemplate: "INSERT_CHUNK(chunk_id='${chunk_id}', content='${content}', embedding='${embedding_blob}', category='${category}', doc_type='${doc_type}')"
   retrievalQueryTemplate: "category == '${category}' AND doc_type == '${doc_type}'"
   filterSchema:
     category:
       type: string
+      query: true
+      ingestion: true
       displayName: "Document Category"
       defaultValue: "GENERAL"
       enableSuggest: true
-      suggestQuery: "GENERAL|ARCHITECTURE|OPERATIONS|TECHNICAL"
+      suggestions: "GENERAL|ARCHITECTURE|OPERATIONS|TECHNICAL"
     doc_type:
       type: string
+      query: true
+      ingestion: true
       displayName: "Document Type"
       defaultValue: "DOCUMENT"
       enableSuggest: true
-      suggestQuery: "DOCUMENT|SPECIFICATION|MEETING_NOTES|RUNBOOK"
+      suggestions: "DOCUMENT|SPECIFICATION|MEETING_NOTES|RUNBOOK"
 ```
 
 ---

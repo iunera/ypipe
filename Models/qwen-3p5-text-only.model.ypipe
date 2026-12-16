@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: qwen-3p5-text-only-bs-0p8b

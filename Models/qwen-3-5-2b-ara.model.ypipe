@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: sys-mradermacher-qwen-3-5-2b-uncensored-ara

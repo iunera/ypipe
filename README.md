@@ -25,10 +25,10 @@ jbang --fresh ypipe@iunera/ypipe
 ### Download Desktop Client — Community Edition
 Grab the free Community Edition binaries for your OS at **[ypipe.com](https://ypipe.com)** or download them directly from **[GitHub Releases](https://github.com/iunera/ypipe/releases)** *(for Enterprise Edition & custom rollouts, [contact our architecture team](#skip-the-learning-curve))*:
 
-*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.exe) | [Portable (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.zip)
-*   **macOS:** [Disk Image (.dmg — Apple Silicon)](https://github.com/iunera/ypipe/releases/download/macos/v2.0.1/ypipe-2.0.1-macos-arm64.dmg)
-*   **Linux:** [Package (.tar.gz — amd64 / x64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-x64.tar.gz) | [Package (.tar.gz — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-arm64.tar.gz) | [Ubuntu (.deb — amd64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_amd64.deb) | [Ubuntu (.deb — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_arm64.deb)
-*   **Any (Java):** [Executable (.jar — Cross-Platform)](https://github.com/iunera/ypipe/releases/download/jar/v2.0.1/ypipe-2.0.1.jar)
+*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.exe) | [Portable (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.zip)
+*   **macOS:** [Disk Image (.dmg — Apple Silicon)](https://github.com/iunera/ypipe/releases/download/macos/v2.1.0/ypipe-2.1.0-macos-arm64.dmg)
+*   **Linux:** [Package (.tar.xz — amd64 / x64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-x64.tar.xz) | [Package (.tar.xz — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-arm64.tar.xz) | [Ubuntu (.deb — amd64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_amd64.deb) | [Ubuntu (.deb — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_arm64.deb)
+*   **Any (Java):** [Executable (.jar — Cross-Platform)](https://github.com/iunera/ypipe/releases/download/jar/v2.1.0/ypipe-2.1.0.jar)
 
 ---
 
@@ -100,7 +100,8 @@ As a [local MCP platform](https://ypipe.com/local-mcp-platform/), YPipe solves b
 
 *   **1. Bundled Node.js, Python (`uv`) & JBang Runtimes:** Install 17+ MCP blueprints (SQLite, PostgreSQL, MariaDB, ClickHouse, chDB, Apache Druid, Gmail, Custom Email, GitHub, Filesystem, Brave) with zero terminal setup.
 *   **2. Fine-Grained Tool Control & Description Tuning:** Disable unneeded tools, rename operations, and refine tool descriptions visually so compact models never get lost in noisy schemas.
-*   **Declarative K8s-Style `.ypipe` YAML Manifests:** Every MCP Coupling, SmartPipe, KnowledgePipe, and Model is stored as a clean `.ypipe` YAML manifest ready for GitOps and headless servers.
+*   **Declarative K8s-Style `.ypipe` YAML Manifests (`apiVersion: "ypipe.com/v2"`):** Every MCP Coupling, SmartPipe, KnowledgePipe, KnowledgeModule, and Model is stored as a clean `.ypipe` YAML manifest ready for GitOps and headless servers.
+*   **Built-In Neuro-Symbolic KnowledgeModule MCP Server ([`https://ypipe.com/mcp/`](https://ypipe.com/mcp/)):** YPipe also acts as a stateless MCP Streamable HTTP (`2025-06-18`) server for Claude, ChatGPT, Cursor, Windsurf, and VS Code—exposing `ypipe_inspect_module` and `ypipe_evaluate` across verified [Open Medical Reasoning](https://github.com/neurosymbolic-ai/open-medical-reasoning) and domain `.knowledgemodule.ypipe` studies (`https://ypipe.com/mcp` for zero-install discovery, upgrading in-place to `http://127.0.0.1:12000/mcp` for 100% local deterministic execution).
 
 ### 5. Engine Foundry & Runtimes
 Manage 21+ curated local models and 8 self-contained native inference runtimes (`llama.cpp`, `whisper.cpp`, `stable-diffusion.cpp`, `sherpa-onnx`) with zero external dependencies.
@@ -138,23 +139,26 @@ YPipe ships self-contained native inference engines (`llama.cpp`, `whisper.cpp`,
 
 | Platform & Architecture | Native Runtime Target | Supported Hardware & Acceleration |
 | :--- | :--- | :--- |
-| **macOS · Apple Silicon** | `macos-arm64` | MacBook Air, MacBook Pro & Mac Studio — native **Apple Silicon Metal** ([`.dmg`](https://github.com/iunera/ypipe/releases/download/macos/v2.0.1/ypipe-2.0.1-macos-arm64.dmg)) |
-| **Windows 11 · x64** | `windows-x64` | Everyday business laptops (**800M Zero-GPU / AVX2**) up to workstation GPUs (**Vulkan**, **OpenVINO**, **CUDA 12/13**, **ROCm 7**, **SYCL**) ([`.exe`](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.exe), [`.zip`](https://github.com/iunera/ypipe/releases/download/windows/v2.0.1/ypipe-2.0.1-windows-x64.zip)) |
+| **macOS · Apple Silicon** | `macos-arm64` | MacBook Air, MacBook Pro & Mac Studio — native **Apple Silicon Metal** ([`.dmg`](https://github.com/iunera/ypipe/releases/download/macos/v2.1.0/ypipe-2.1.0-macos-arm64.dmg)) |
+| **Windows 11 · x64** | `windows-x64` | Everyday business laptops (**800M Zero-GPU / AVX2**) up to workstation GPUs (**Vulkan**, **OpenVINO**, **CUDA 12/13**, **ROCm 7**, **SYCL**) ([`.exe`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.exe), [`.zip`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.zip)) |
 | **Windows 11 · ARM64** | `windows-arm64` | **Snapdragon X Elite** Copilot+ laptops (**Adreno OpenCL** & **Vulkan**) |
-| **Linux · x86_64** | `linux-x86_64` | Ubuntu, Debian & RHEL laptops, workstations & servers (**CPU/AVX2**, **Vulkan**, **OpenVINO**, **CUDA 12.8/13.4**, **ROCm 7**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_amd64.deb), [`.tar.gz`](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-x64.tar.gz), `Docker`) |
-| **Linux · ARM64** | `linux-arm64` | ARM64 workstations, cloud instances & edge nodes (**CPU**, **Vulkan**, **CUDA 13.4**, **Snapdragon**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe_2.0.1_arm64.deb), [`.tar.gz`](https://github.com/iunera/ypipe/releases/download/linux/v2.0.1/ypipe-2.0.1-linux-arm64.tar.gz), `Docker`) |
+| **Linux · x86_64** | `linux-x86_64` | Ubuntu, Debian & RHEL laptops, workstations & servers (**CPU/AVX2**, **Vulkan**, **OpenVINO**, **CUDA 12.8/13.4**, **ROCm 7**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_amd64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-x64.tar.xz), `Docker`) |
+| **Linux · ARM64** | `linux-arm64` | ARM64 workstations, cloud instances & edge nodes (**CPU**, **Vulkan**, **CUDA 13.4**, **Snapdragon**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_arm64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-arm64.tar.xz), `Docker`) |
 | **Dedicated GPUs & NPUs** | `Auto-Gear` | **AMD Ryzen AI Max+ Halo** (`gfx1151`) & **Radeon RX** (`ROCm 7` / `Vulkan`), **NVIDIA RTX** (`CUDA 12 & 13`), **Intel Core Ultra & Arc** (`OpenVINO` / `SYCL`) |
 
 ---
 
 ## Documentation & What's New
 
-*   **[Release Changelog (`CHANGELOG.md`)](../CHANGELOG.md)** — Stay up to date with the latest features, improvements, and fixes from our active release stream.
-*   **[How-To Guides Index](docs/howtos.md)** — Step-by-step guides for models, MCP couplings, and workflows.
+*   **[Release Changelog (`CHANGELOG.md`)](CHANGELOG.md)** — Stay up to date with the latest features, improvements, and fixes from our active release stream.
+*   **[How-To Guides Index](docs/howtos.md)** — Step-by-step guides for models, MCP couplings, and workflows (including [Accessing YPipe MCP Endpoints](docs/howto-access-mcp-endpoints.md)).
 *   **[KnowledgePipes Architecture & User Guide](docs/knowledgepipes-overview.md)** — Deep dive into Stores, Contexts, and Assets.
 *   **[Headless & Server Deployment Guide](docs/HEADLESS.md)** — Running YPipe headlessly via CLI, systemd, Docker, and Kubernetes.
+*   **[Predefined Models (`Models/`)](Models/)** & **[MCP Integration Blueprints (`McpIntegrationBlueprints/`)](McpIntegrationBlueprints/)** — Browse ready-to-use `apiVersion: "ypipe.com/v2"` model and MCP blueprint manifests ([Blueprint Schema Guide](docs/McpIntegrationBlueprints.md) · [SmartPipe Schema Guide](docs/smartpipes-schema-properties.md)).
 *   **[Neuro-Symbolic AI Platform Hub](https://ypipe.com/neuro-symbolic-ai/)** ([Deutsch: Neurosymbolische KI](https://ypipe.com/de/neurosymbolische-ki/)) — Deep dive into the neuro-symbolic `ypipe Manifold Engine`, Safe Abstention, and ontology grounding.
 *   **[Local MCP Platform & Couplings](https://ypipe.com/local-mcp-platform/)** ([Deutsch: Lokale MCP-Plattform](https://ypipe.com/de/lokale-mcp-plattform/)) — Bundled Node.js, Python (`uv`), and Java (`JBang`) MCP runtimes with zero cloud SQL row egress.
+*   **[YPipe Neuro-Symbolic KnowledgeModule MCP Server (`https://ypipe.com/mcp/`)](https://ypipe.com/mcp/)** — Connect Claude, ChatGPT, Cursor, Windsurf, and VS Code to discover and deterministically evaluate `.knowledgemodule.ypipe` packs locally (`http://127.0.0.1:12000/mcp`).
+*   **[YPipe Reasoning Hub & Open Medical Reasoning](https://ypipe.com/reasoning/)** ([GitHub: `neurosymbolic-ai/open-medical-reasoning`](https://github.com/neurosymbolic-ai/open-medical-reasoning)) — Machine-verifiable neuro-symbolic KnowledgeModules with 1-click local launchers.
 *   **[Reproducible Neuro-Symbolic Benchmarks](https://ypipe.com/benchmarks/)** ([Deutsch: Benchmarks](https://ypipe.com/de/benchmarks/)) — BFCL V4 tool-calling (800M jumping 19.62% → 79.17%) and 22 ms CPU INT8 ONNX Schema.org JSON-LD extraction.
 *   **[AI Agent, MCP & EU AI Act Readiness Scorecard](https://ypipe.com/scorecard/)** ([Deutsch](https://ypipe.com/de/scorecard/)) — Free 60-second browser-local governance check.
 *   **[Free Text-to-Schema.org JSON-LD Extractor](https://ypipe.com/tools/json-ld-extractor/)** — In-browser neuro-symbolic extraction with an INT8 ONNX GLiNER model.

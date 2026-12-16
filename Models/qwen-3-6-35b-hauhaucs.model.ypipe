@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: sys-hauhaucs-qwen-3-6-35b-a3b-uncensored-aggressive

@@ -19,19 +19,21 @@ Welcome to the YPipe documentation index. Below you will find step-by-step guide
 
 ---
 
-## 🔌 MCP Couplings & Integrations
+## 🔌 MCP Couplings & Endpoints
 
-*   **[Access MCP Integrations from External Clients](howto-access-mcp-integrations.md)**
-    Expose local YPipe tools and agents to external clients (e.g. LibreChat, Claude Desktop) over `streamable-http`.
-*   **[MCP Integration Blueprints](McpIntegrationBlueprints.md)**
-    Author and orchestrate custom MCP servers, define tool metadata, and manage configurations.
+*   **[Accessing YPipe MCP Endpoints (`YPipe MCP Server` vs. `MCP Controller`)](howto-access-mcp-endpoints.md)**
+    Understand the difference between the deterministic KnowledgeModule MCP Server (`:12000/mcp` / `:8080/mcp`), the downstream MCP Controller Gateway (`:12001/mcp` / `:8888/mcp`), and SmartPipes MCP SSE—and connect external clients over `streamable-http`.
+*   **[MCP Integration Blueprints (`apiVersion: "ypipe.com/v2"`)](McpIntegrationBlueprints.md)**
+    Author and orchestrate custom MCP servers, define tool metadata, and inspect the synced [`McpIntegrationBlueprints/`](../McpIntegrationBlueprints/) catalog.
 
 ---
 
-## 🌊 SmartPipe Schemas
+## 🌊 SmartPipe & Model Manifest Schemas (`apiVersion: "ypipe.com/v2"`)
 
 *   **[SmartPipe Schema Properties Reference](smartpipes-schema-properties.md)**
-    Detailed property spec for configuring JSON schemas, validation rules, and pipelines.
+    Detailed property spec for configuring `.ypipe` (`kind: SmartPipe`) workflows, triggers, validation rules, and multi-modal steps.
+*   **[Predefined System Models Catalog (`Models/`)](../Models/)**
+    Official `kind: Model` (`apiVersion: "ypipe.com/v2"`) manifests for LLMs, VLMs, Whisper STT, Piper VITS TTS, and Stable Diffusion / FLUX.
 
 ---
 

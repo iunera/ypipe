@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: sys-tiiuae-falcon-h1-7b-instruct-q4km

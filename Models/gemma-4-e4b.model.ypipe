@@ -1,4 +1,4 @@
-apiVersion: "coordinator.ypipe.com/v1"
+apiVersion: "ypipe.com/v2"
 kind: Model
 metadata:
   name: sys-handyfff-gemma-4-e4b-obliterated-pruned-textonly-englishonly-it

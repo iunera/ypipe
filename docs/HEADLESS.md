@@ -181,12 +181,12 @@ Place your compiled or pre-built `llama.cpp` runtime binaries inside the `{YPIPE
    ```
 
 ### D. Manual Workspace Setup
-If you are deploying custom [Models](https://github.com/iunera/ypipe/tree/main/Models), [MCP Integration Blueprints](https://github.com/iunera/ypipe/tree/main/McpIntegrationBlueprints) (see the [Blueprints README](https://github.com/iunera/ypipe/blob/main/McpIntegrationBlueprints/README-McpIntegrationBlueprints.md) for details), or agent/tool definitions, you must provision the workspace repository directory:
+If you are deploying custom [Models](https://github.com/iunera/ypipe/tree/main/Models), [MCP Integration Blueprints](https://github.com/iunera/ypipe/tree/main/McpIntegrationBlueprints) (see the [MCP Integration Blueprints Guide](McpIntegrationBlueprints.md) for details), or agent/tool definitions, you must provision the workspace repository directory:
 1. Create the workspace repos directory:
    ```bash
    mkdir -p $YPIPE_DATA/workspace/repos
    ```
-2. You can copy-paste your entire `workspace/repos` directory from your local development machine, version control, or downloaded from the official repository folders ([Models](https://github.com/iunera/ypipe/tree/main/Models) / [MCP Integration Blueprints](https://github.com/iunera/ypipe/tree/main/McpIntegrationBlueprints)) directly into `$YPIPE_DATA/workspace/repos/`. YPipe will scan and load these manifests on boot.
+2. You can copy-paste your entire `workspace/repos` directory from your local development machine, version control, or downloaded from the official repository folders ([Models](https://github.com/iunera/ypipe/tree/main/Models) / [MCP Integration Blueprints](https://github.com/iunera/ypipe/tree/main/McpIntegrationBlueprints)) directly into `$YPIPE_DATA/workspace/repos/`. YPipe will scan and load these manifests (`apiVersion: "ypipe.com/v2"`) on boot.
 
 ---
 

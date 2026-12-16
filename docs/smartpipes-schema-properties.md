@@ -10,8 +10,8 @@ Every `.ypipe` file requires standard Kubernetes-style metadata wrappers.
 
 | Property | Type | Description | Example |
 | :--- | :--- | :--- | :--- |
-| `apiVersion` | String | The API schema version for this manifest. | `coordinator.ypipe.com/v1` |
-| `kind` | String | The manifest kind. Must be `SmartPipe`. | `SmartPipe` |
+| `apiVersion` | String | The uniform API schema version for `.ypipe` manifests. | `"ypipe.com/v2"` |
+| `kind` | String | The manifest kind. Must be `SmartPipe`. | `"SmartPipe"` |
 | `metadata` | Object | Metadata grouping block. | *(See below)* |
 | `spec` | Object | The primary specification block containing the logic. | *(See below)* |
 
@@ -36,10 +36,11 @@ The `spec` block contains the actual workflow logic, configurations, and step de
 | `description` | String | Description of the flow's purpose. | `Categorizes support tickets.` |
 
 | `inputs` | Map | Schema of expected inbound payload variables. | `ticket_subject: { type: "string" }` |
-| `triggers` | List | Array of trigger configurations (HTTP Webhooks, Cron, etc.). | `[{ type: "http", path: "/triage" }]` |
+| `triggers` | List | Array of trigger configurations (HTTP Webhooks, Web Forms, etc.). | `[{ type: "http", method: "POST", generateWebInterface: true }]` |
 | `secrets` | Map | Declared secrets required by this flow. | `api_key: { type: "env" }` |
 | `knowledge` | Map | Bound vector knowledge bases or contextual memories. | *(Internal Map)* |
 | `steps` | List | **Required.** Array of execution steps forming the DAG. | *(See Steps below)* |
+| `audit_trail` | Boolean | Optional per-flow override for cryptographic execution audit trail recording. | `true` |
 
 ---
 
@@ -73,11 +74,58 @@ Executes a prompt against an AI model.
 
 | Property | Type | Description | Example |
 | :--- | :--- | :--- | :--- |
-| `model` | String | The YPipe model identifier to use, typically formatted as `namespace/model_id` or just the global `model_id`. | `default-gpt-4o` |
+| `model` | String | The YPipe model identifier to use, typically formatted as `namespace/model_id`. | `system/qwen-3p5-text-only-bs-0p8b` |
 | `parameters` | Map | Generation constraints (temperature, tokens, etc.). | `temperature: 0.2` |
 | `prompts.system` | String | The system prompt template. | `You are a helpful assistant.` |
-| `prompts.user` | String/Object | The user prompt template or structured JSON input. | `Summarize this: ${input}` |
-| `abilities` | List | Specific MCP tool abilities granted to this inference step. | `[ { name: "search_web" } ]` |
+| `prompts.user` | String/Object | The user prompt template or structured JSON input. | `Summarize this: ${prior.output}` |
+| `mcpIntegrations` | List | Specific MCP servers/tools granted to this inference step. | `[{ serverName: "filesystem" }]` |
+| `ragIntegrations` | List | Scoped KnowledgePipe Contexts bound to this inference step for RAG retrieval. | `[{ contextRef: "default/corporate-docs" }]` |
+
+#### `audio_transcribe` (Local Speech-to-Text / Whisper)
+Transcribes an audio input or recording offline via `whisper.cpp`.
+
+| Property | Type | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `model` | String | The STT model identifier. | `system/whisper-small-q8-0` |
+| `audio_url` | String | Audio payload or SpEL expression resolving to audio input. | `${prior.output}` |
+| `language` | String | Language code (`auto`, `en`, `de`, etc.). | `auto` |
+| `temperature` | Float | Decoding temperature. | `0.0` |
+| `stepMs` / `lengthMs` / `keepMs` | Integer | Optional sliding-window live transcription parameters (ms). | `3000` / `10000` / `200` |
+
+#### `audio_gen` (Local Text-to-Speech / Piper VITS)
+Synthesizes speech audio from text offline via `sherpa-onnx`.
+
+| Property | Type | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `model` | String | The TTS model identifier. | `system/piper-vits-en-us-amy-low` |
+| `prompt` | String | Text to synthesize (falls back to `input`). | `${prior.output}` |
+| `format` | String | Output audio format (e.g., `wav`). | `wav` |
+| `speed` | Float | Speech playback speed multiplier. | `1.0` |
+
+#### `image_gen` (Local Image Generation / Stable Diffusion & FLUX)
+Generates images locally via `stable-diffusion.cpp`.
+
+| Property | Type | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `model` | String | The image generation model identifier. | `system/flux-2-klein-base-4b` |
+| `prompt` | String | Image generation prompt. | `${prior.output}` |
+| `samplingMethod` | String | Diffusion sampler (e.g., `euler_a`, `euler`). | `euler_a` |
+| `steps` | Integer | Number of denoising steps. | `4` |
+| `cfgScale` | Double | Classifier-free guidance scale. | `1.0` |
+| `width` / `height` | Integer | Output image dimensions in pixels. | `1024` / `1024` |
+| `seed` | Long | Deterministic RNG seed (`-1` for random). | `42` |
+
+#### `knowledgepipe_rag_sink` (KnowledgePipes Vector RAG Sink)
+Chunks, embeds, and indexes pipeline output directly into a `KnowledgePipeStore`.
+
+| Property | Type | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `storeRef` | String | Target `KnowledgePipeStore` reference (`namespace/name`). | `default/local-knowledge` |
+| `metadata` | Map | Metadata key-value tags stamped onto every ingested chunk. | `{ category: "WORK", doc_type: "NOTE" }` |
+| `enableChunking` | Boolean | Split text into overlapping token chunks before embedding. | `true` |
+| `chunkSize` | Integer | Maximum token size per chunk. | `500` |
+| `chunkOverlap` | Integer | Token overlap between consecutive chunks. | `50` |
+| `saveChunksToDisk` | Boolean | Persist chunk artifacts on disk alongside vector indexing. | `true` |
 
 #### `javascript` (Code Execution)
 Executes a raw server-side Javascript snippet.
@@ -150,29 +198,34 @@ Asserts that a specific user message or payload is present.
 ## Example SmartPipe YAML
 
 ```yaml
-apiVersion: "coordinator.ypipe.com/v1"
-kind: SmartPipe
+apiVersion: "ypipe.com/v2"
+kind: "SmartPipe"
 metadata:
   name: "ticket-triage"
   namespace: "system"
 spec:
-  name: "Ticket Triage"
+  label: "Ticket Triage"
   description: "Categorize inbound tickets"
-
   triggers:
     - type: "http"
+      id: "trigger_http"
       method: "POST"
-      path: "/api/triage"
+      generateWebInterface: true
+      formFields:
+        - name: "ticket_body"
+          type: "text"
+          label: "Support Ticket"
   steps:
     - id: "analyze_sentiment"
       type: "inference"
-      model: "llama3-8b"
+      model: "system/qwen-3p5-text-only-bs-0p8b"
       input: "${inputs.ticket_body}"
+      stateless: true
       prompts:
         system: "You categorize support tickets. Return JSON."
-    - id: "notify_slack"
-      type: "http_caller"
-      runIf: "${outputs.analyze_sentiment.urgency == 'HIGH'}"
-      url: "https://hooks.slack.com/services/..."
-      method: "POST"
+        user: "${inputs.ticket_body}"
+    - id: "render_result"
+      type: "output_page_sink"
+      input: "${analyze_sentiment.output}"
+      generateWebInterface: true
 ```

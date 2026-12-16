@@ -43,7 +43,7 @@ During extraction and chunking, the ingestion service automatically stamps stand
 ### 3.1. Single Document Asset (`DOCUMENT`)
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeAsset
 metadata:
   name: platform-whitepaper
@@ -65,7 +65,7 @@ spec:
 ### 3.2. Directory Asset (`DIRECTORY_FILES`)
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeAsset
 metadata:
   name: technical-handbooks-dir
@@ -110,7 +110,7 @@ Pre-chunked datasets provide pre-computed text chunks and custom domain metadata
 
 Manifest:
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeAsset
 metadata:
   name: api-faq-prechunked
@@ -130,7 +130,7 @@ spec:
 ### 3.4. Tabular CSV Asset (`CSV`)
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeAsset
 metadata:
   name: hardware-catalog-csv

@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS vector_store (
 ## 3. Manifest Example: `MARIADB_VECTOR` Store
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeStore
 metadata:
   name: clinical-mariadb-store
@@ -46,7 +46,7 @@ spec:
   displayName: "Clinical Knowledge MariaDB Vector Store"
   description: "Medical research and patient protocol vector store hosted on MariaDB 11.7+ with native vector distance functions."
   adapterType: MARIADB_VECTOR
-  embeddingModel: nomic-embed-text
+  embeddingModel: default
   physicalTarget:
     schemaName: mariadb
     tableName: vector_store
@@ -60,18 +60,18 @@ spec:
     distanceType: COSINE
   ingestionConfig:
     enableChunkIngestion: true
-    chunkSize: 500
-    chunkOverlap: 50
     ingestionQueryTemplate: "INSERT INTO ${schemaName}.${tableName} (id, content, metadata, embedding) VALUES ('${chunk_id}', '${content}', '${metadata_json}', VEC_FromText('${embedding_blob}'))"
-  retrievalQueryTemplate: "SELECT id, content, metadata, VEC_DISTANCE_COSINE(embedding, :query_vector) AS score FROM ${schemaName}.${tableName} WHERE (${department} == '' OR JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.department')) = '${department}') ORDER BY score ASC LIMIT 10"
+  retrievalQueryTemplate: "SELECT id, content, metadata, VEC_DISTANCE_COSINE(embedding, :query_vector) AS score FROM ${schemaName}.${tableName} WHERE ('${department}' = '' OR JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.department')) = '${department}') ORDER BY score ASC LIMIT 10"
   filterSchema:
     department:
       type: string
+      query: true
+      ingestion: true
       displayName: "Clinical Department"
       description: "Filter chunks by clinical specialty"
       defaultValue: ""
       enableSuggest: true
-      suggestQuery: "CARDIOLOGY|ONCOLOGY|NEUROLOGY|PEDIATRICS|RADIOLOGY"
+      suggestions: "CARDIOLOGY|ONCOLOGY|NEUROLOGY|PEDIATRICS|RADIOLOGY"
 ```
 
 ---
@@ -79,7 +79,7 @@ spec:
 ## 4. Manifest Example: `MARIADB_RELATIONAL` (Read-Only Structured SQL)
 
 ```yaml
-apiVersion: rag.ypipe.com/v1
+apiVersion: "ypipe.com/v2"
 kind: KnowledgePipeStore
 metadata:
   name: clinical-patients-relational
@@ -94,14 +94,18 @@ spec:
     datasourceUrl: "jdbc:mariadb://localhost:3306/mariadb"
     datasourceUser: "mariadb"
     datasourcePassword: "password"
+  ingestionConfig:
+    enableChunkIngestion: false
   retrievalQueryTemplate: "SELECT patient_id, full_name, admission_date, diagnosis_code, ward, attending_physician FROM ${schemaName}.${tableName} WHERE ward = '${ward}' LIMIT 25"
   filterSchema:
     ward:
       type: string
+      query: true
+      ingestion: false
       displayName: "Hospital Ward"
       defaultValue: "ICU"
       enableSuggest: true
-      suggestQuery: "ICU|GENERAL_A|GENERAL_B|PEDIATRICS|POST_OP"
+      suggestions: "ICU|GENERAL_A|GENERAL_B|PEDIATRICS|POST_OP"
 ```
 
 ---
