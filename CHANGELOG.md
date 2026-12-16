@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - Open Medical Reasoning & Local Launcher, YNST Extraction, OpenAI-Compatible API & Unified Manifest v2
+
+YPipe 2.1.0 brings one-click local execution for open neuro-symbolic KnowledgeModules—starting with [Open Medical Reasoning](https://github.com/neurosymbolic-ai/open-medical-reasoning) via [ypipe.com/reasoning](https://ypipe.com/reasoning)—alongside a faster native **YNST** extraction pipeline, an **OpenAI-compatible `/openai/v1` API**, a dedicated **KnowledgeModule MCP Server**, and unified `ypipe.com/v2` manifests with automatic upgrade migration.
+
+### 🚀 Key Features
+
+* **Open Medical Reasoning & One-Click "Open Locally in YPipe" (`ypipe.com/reasoning`):**
+  * Seamlessly launch verified open neuro-symbolic KnowledgeModules—such as peer-reviewed clinical rules, thresholds, mathematical formulas, and RDF/SKOS ontologies from [neurosymbolic-ai/open-medical-reasoning](https://github.com/neurosymbolic-ai/open-medical-reasoning)—directly from [ypipe.com/reasoning](https://ypipe.com/reasoning) into your local YPipe instance for 100% local, auditable reasoning.
+  * Supports clean GitHub KnowledgeModule URLs, automatic local workspace synchronization, and privacy-preserving external-source checks without manual file downloads or cloud dependencies.
+* **YNST Neuro-Symbolic Extraction & Enhanced Deduction Engine:**
+  * Updated the GLiNER extraction pipeline with the faster, self-contained extractor across the Manifold Engine.
+  * Expanded symbolic deduction, grounding, planning, and orchestration with direct projection output, 4-tier unit conversions, steady-state rule suppression, and improved multi-turn canonical entity linking.
+* **OpenAI-Compatible API (`/openai/v1`):**
+  * Added an OpenAI-compatible chat completions endpoint with stateless turn hydration, non-streaming support, Private Network Access (PNA) CORS headers, and `/v1/ping` health checks for seamless integration with external clients and the `ypipe.com/reasoning` web launcher.
+* **KnowledgeModule MCP Server (`/mcp`):**
+  * Exposes YPipe's deterministic KnowledgeModules over a stateless Streamable HTTP MCP endpoint (`/mcp`), allowing external MCP clients and agents to inspect module schemas, parameters, and citations (`ypipe_inspect_module`) and run local neuro-symbolic evaluations (`ypipe_evaluate`) directly.
+* **Interactive Reasoning Traces & UI Enhancements:**
+  * Added an interactive reasoning trace card in the Chat UI to inspect neuro-symbolic reasoning steps, alongside improved chat suggestions, real-time system event updates, an expanded KnowledgePipes overview, and a new About view.
+  * Enhanced the desktop application shell with improved settings management, an updated About tab, and guided workspace/data reset controls.
+
+### 🛠 Improvements
+* **Upgraded Bundled Neuro-Symbolic ONNX Models:** Updated the built-in quantized INT8 ONNX model bundles—including the calibrated **YNST (EuroBERT-210m)** extractor, **ModernBERT-base-NLI** rule checker, **BART-Base** query rewriter, and **CodeT5+ 220M** stated-rules parser—for higher extraction accuracy and faster local inference.
+* **Uniform `ypipe.com/v2` Manifest Schema & Auto-Migration:** Standardized `.ypipe` manifest `apiVersion` headers across Coordinator, KnowledgePipes RAG, MCP Controller, and Scenarios onto `ypipe.com/v2`, backed by automatic upgrade migration in `MigrateTo_2_1_0`.
+* **MCP Blueprint Catalog Cleanup:** Removed obsolete draft and experimental MCP blueprint definitions to keep the built-in catalog focused and maintainable.
+* **Workspace Path Anchoring:** Improved workspace and KnowledgeBase data directory anchoring under `${ypipe.data}`.
+
+### 🐛 Bug Fixes
+* **JBang MCP Server Auto-Trust:** Isolated `JBANG_DIR` under `${ypipe.data}`, automatically trusted configured JBang MCP source URLs to prevent startup timeouts from interactive trust prompts (e.g., Apache Druid MCP), and logged STDIO `stderr` output.
+* **Coordinator & Extraction Reliability:** Hardened coordinator and extraction pipelines against edge cases in multi-turn conversation reasoning, startup dependency binding, and structured fact extraction.
+* **Reliable Model & Registry Loading:** Hardened KnowledgeModule and YAgent registry resolution, unit conversion fallbacks, and settings reset behavior.
+
+### 📦 Upgrade Notes
+* Upgrading from `2.0.1` (or earlier) to `2.1.0` automatically runs `MigrateTo_2_1_0` to update legacy `.ypipe` manifest `apiVersion` headers under `${ypipe.data}` to `ypipe.com/v2` and remove obsolete ONNX model files without modifying non-YPipe files.
+
 ## [2.0.1] - Faster Startup & Smaller Downloads
 
 ### 🚀 Improvements
