@@ -196,3 +196,5 @@ For custom licensing or white-label integration requests, please **[Contact our 
 
 © 2026 YPipe by iunera. All Rights Reserved.
 [Imprint](https://iunera.com/imprint/) | [Privacy Policy](https://iunera.com/privacy-policy/) | [Cookie Policy](https://iunera.com/cookie-policy/)
+
+[![mcptry](https://mcptry.com/badge/com.ypipe/mcp)](https://mcptry.com/servers/com.ypipe/mcp)
