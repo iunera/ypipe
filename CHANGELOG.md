@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - Faster Shared ONNX Runtime, Upgraded Neuro-Symbolic Models & Scoped Sub-Intents
+
+YPipe 2.1.1 significantly reduces memory usage and latency through **process-wide shared ONNX model caching** and **batched NLI checks**, upgrades the bundled **YNST** and **ModernBERT-NLI** neuro-symbolic models, and adds **scoped KnowledgeModule sub-intents and trigger conditions** for sharper reasoning and suggestions.
+
+### 🚀 Key Features
+
+* **Scoped KnowledgeModule Sub-Intents & Trigger Conditions:**
+  * KnowledgeModules now support scoped `sub_intents` and `triggerConditions` across the declarative reasoning engine, KnowledgeModule JSON schema, interactive **Reasoning Trace** cards in Chat, `ypipe.com/reasoning` pages, and the public MCP schema.
+  * Expanded local KnowledgeModule MCP evaluations (`/mcp`) to return structured verdicts and synthesize verified follow-up suggestions.
+
+### 🛠 Improvements
+
+* **Lower Memory Usage & Faster Turns via Shared ONNX Caching:**
+  * Native ONNX Runtime sessions and HuggingFace tokenizers (YNST, ModernBERT-NLI, embeddings, reranker, and CodeT5) are now cached and reused process-wide by file fingerprint instead of being reloaded per turn, eliminating off-heap native memory growth during long sessions.
+* **Upgraded Bundled Neuro-Symbolic ONNX Models:**
+  * Deployed newly verified INT8 quantized **YNST (EuroBERT-210m)** and **ModernBERT-NLI** model weights for higher extraction precision and zero-leak verification.
+  * Added **batched ONNX NLI evaluation** so multi-slot rule and parameter checks run in a single pass.
+* **Richer Unit, Frequency & Formula Extraction:**
+  * Added **UCUM frequency units**, vector frequency scaling, and clinical posology normalization (e.g., dosing intervals and frequency spectra) alongside **direct formula-slot extraction** for faster, more accurate numeric reasoning.
+  * Improved extraction and normalization for shared enum values, antonym clauses, and verified numeric facts.
+* **Turn-Pinned KnowledgeModule Snapshots & Provenance Schema:**
+  * Pinned active KnowledgeModule definitions per turn in live Chat and YAgent sessions with ETag-aware remote resource caching for consistent, reproducible evaluations, and extended the KnowledgeModule & provenance JSON schemas.
+
+### 🐛 Bug Fixes
+
+* **Live-Session Multi-Turn Reliability & Circuit-Breaker Fixes:**
+  * Scoped the `TextBabbleCircuitBreaker` strictly to the current user turn so consistent status responses across separate turns in long live sessions no longer trigger false cross-turn repetition breaks.
+  * Hardened the query normalization safety gate, stateless turn hydration, conditional tool argument resolution, and rising-edge tool planning to prevent duplicate or stale tool re-executions and ensure reliable session persistence on stream completion.
+* **YNST Extraction & Synthesis Edge Cases:**
+  * Fixed parsing of Unicode minus signs (`−`), compound units followed by sentence-final periods, and identifier boundaries in YNST extraction.
+  * Removed spurious precedence mappings and guarded passive producer entities during final response synthesis so answers stay tightly grounded in verified facts.
+* **Bundled Clinical Example Update:**
+  * Updated the bundled WHO ATC drug-drug interaction example KnowledgeModule and canonical mappings.
+
+### 📦 Upgrade Notes
+
+* Existing `2.1.0` installations upgrade seamlessly—the updated **YNST** and **ModernBERT-NLI** models refresh automatically on startup via fingerprint checking.
+
 ## [2.1.0] - Open Medical Reasoning & Local Launcher, YNST Extraction, OpenAI-Compatible API & Unified Manifest v2
 
 YPipe 2.1.0 brings one-click local execution for open neuro-symbolic KnowledgeModules—starting with [Open Medical Reasoning](https://github.com/neurosymbolic-ai/open-medical-reasoning) via [ypipe.com/reasoning](https://ypipe.com/reasoning)—alongside a faster native **YNST** extraction pipeline, an **OpenAI-compatible `/openai/v1` API**, a dedicated **KnowledgeModule MCP Server**, and unified `ypipe.com/v2` manifests with automatic upgrade migration.
