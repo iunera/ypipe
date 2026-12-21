@@ -25,10 +25,10 @@ jbang --fresh ypipe@iunera/ypipe
 ### Download Desktop Client — Community Edition
 Grab the free Community Edition binaries for your OS at **[ypipe.com](https://ypipe.com)** or download them directly from **[GitHub Releases](https://github.com/iunera/ypipe/releases)** *(for Enterprise Edition & custom rollouts, [contact our architecture team](#skip-the-learning-curve))*:
 
-*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.exe) | [Portable (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.zip)
-*   **macOS:** [Disk Image (.dmg — Apple Silicon)](https://github.com/iunera/ypipe/releases/download/macos/v2.1.0/ypipe-2.1.0-macos-arm64.dmg)
-*   **Linux:** [Package (.tar.xz — amd64 / x64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-x64.tar.xz) | [Package (.tar.xz — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-arm64.tar.xz) | [Ubuntu (.deb — amd64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_amd64.deb) | [Ubuntu (.deb — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_arm64.deb)
-*   **Any (Java):** [Executable (.jar — Cross-Platform)](https://github.com/iunera/ypipe/releases/download/jar/v2.1.0/ypipe-2.1.0.jar)
+*   **Windows:** [Installer (.exe — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.1/ypipe-2.1.1-windows-x64.exe) | [Portable (.zip — x64 / amd64)](https://github.com/iunera/ypipe/releases/download/windows/v2.1.1/ypipe-2.1.1-windows-x64.zip)
+*   **macOS:** [Disk Image (.dmg — Apple Silicon)](https://github.com/iunera/ypipe/releases/download/macos/v2.1.1/ypipe-2.1.1-macos-arm64.dmg)
+*   **Linux:** [Package (.tar.xz — amd64 / x64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe-2.1.1-linux-x64.tar.xz) | [Package (.tar.xz — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe-2.1.1-linux-arm64.tar.xz) | [Ubuntu (.deb — amd64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe_2.1.1_amd64.deb) | [Ubuntu (.deb — arm64)](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe_2.1.1_arm64.deb)
+*   **Any (Java):** [Executable (.jar — Cross-Platform)](https://github.com/iunera/ypipe/releases/download/jar/v2.1.1/ypipe-2.1.1.jar)
 
 ---
 
@@ -139,11 +139,11 @@ YPipe ships self-contained native inference engines (`llama.cpp`, `whisper.cpp`,
 
 | Platform & Architecture | Native Runtime Target | Supported Hardware & Acceleration |
 | :--- | :--- | :--- |
-| **macOS · Apple Silicon** | `macos-arm64` | MacBook Air, MacBook Pro & Mac Studio — native **Apple Silicon Metal** ([`.dmg`](https://github.com/iunera/ypipe/releases/download/macos/v2.1.0/ypipe-2.1.0-macos-arm64.dmg)) |
-| **Windows 11 · x64** | `windows-x64` | Everyday business laptops (**800M Zero-GPU / AVX2**) up to workstation GPUs (**Vulkan**, **OpenVINO**, **CUDA 12/13**, **ROCm 7**, **SYCL**) ([`.exe`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.exe), [`.zip`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.0/ypipe-2.1.0-windows-x64.zip)) |
+| **macOS · Apple Silicon** | `macos-arm64` | MacBook Air, MacBook Pro & Mac Studio — native **Apple Silicon Metal** ([`.dmg`](https://github.com/iunera/ypipe/releases/download/macos/v2.1.1/ypipe-2.1.1-macos-arm64.dmg)) |
+| **Windows 11 · x64** | `windows-x64` | Everyday business laptops (**800M Zero-GPU / AVX2**) up to workstation GPUs (**Vulkan**, **OpenVINO**, **CUDA 12/13**, **ROCm 7**, **SYCL**) ([`.exe`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.1/ypipe-2.1.1-windows-x64.exe), [`.zip`](https://github.com/iunera/ypipe/releases/download/windows/v2.1.1/ypipe-2.1.1-windows-x64.zip)) |
 | **Windows 11 · ARM64** | `windows-arm64` | **Snapdragon X Elite** Copilot+ laptops (**Adreno OpenCL** & **Vulkan**) |
-| **Linux · x86_64** | `linux-x86_64` | Ubuntu, Debian & RHEL laptops, workstations & servers (**CPU/AVX2**, **Vulkan**, **OpenVINO**, **CUDA 12.8/13.4**, **ROCm 7**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_amd64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-x64.tar.xz), `Docker`) |
-| **Linux · ARM64** | `linux-arm64` | ARM64 workstations, cloud instances & edge nodes (**CPU**, **Vulkan**, **CUDA 13.4**, **Snapdragon**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe_2.1.0_arm64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.0/ypipe-2.1.0-linux-arm64.tar.xz), `Docker`) |
+| **Linux · x86_64** | `linux-x86_64` | Ubuntu, Debian & RHEL laptops, workstations & servers (**CPU/AVX2**, **Vulkan**, **OpenVINO**, **CUDA 12.8/13.4**, **ROCm 7**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe_2.1.1_amd64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe-2.1.1-linux-x64.tar.xz), `Docker`) |
+| **Linux · ARM64** | `linux-arm64` | ARM64 workstations, cloud instances & edge nodes (**CPU**, **Vulkan**, **CUDA 13.4**, **Snapdragon**) ([`.deb`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe_2.1.1_arm64.deb), [`.tar.xz`](https://github.com/iunera/ypipe/releases/download/linux/v2.1.1/ypipe-2.1.1-linux-arm64.tar.xz), `Docker`) |
 | **Dedicated GPUs & NPUs** | `Auto-Gear` | **AMD Ryzen AI Max+ Halo** (`gfx1151`) & **Radeon RX** (`ROCm 7` / `Vulkan`), **NVIDIA RTX** (`CUDA 12 & 13`), **Intel Core Ultra & Arc** (`OpenVINO` / `SYCL`) |
 
 ---
