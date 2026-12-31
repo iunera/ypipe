@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - Augmented Vision MCP Server, Live Media Streaming & Interactive MCP Apps
+
+YPipe 2.2.0 introduces the new **Augmented Vision MCP Server** alongside **live local video/screen streaming** and **interactive MCP Apps** inside Chat and SmartPipes—plus dramatically faster startup, a collapsible Web Mode chat history sidebar, parallel local model slots, and smoother neuro-symbolic reasoning.
+
+### 🚀 Key Features
+
+* **New Augmented Vision MCP Server (`augmented-vision-mcp`):**
+  * Available as a one-click blueprint in **Couplings**, bringing 100% local, in-memory real-time computer vision, analytics, and AR video studio capabilities directly into YPipe—no manual Python or environment setup required.
+  * Works with your webcam or a selected region of your screen and supports ready-to-use live layers such as **Screen Co-Pilot**, people and vehicle counting, visual trigger alerts, contactless biometrics HUD, live lip-reading (research opt-in), privacy auto-blur, virtual webcam output, MP4 recording, and interactive AR effects (face-swap puppeteering, 3D avatar, neon air-drawing, and gesture rocket launcher).
+* **Live Video & Screen Streaming in Chat:**
+  * Stream your camera or screen directly into YPipe with guided privacy/permission controls, a larger resizable video viewport, fullscreen and popout views, and a **Keep Alive** toggle to keep long-running streams active without inactivity timeouts.
+* **Interactive MCP Apps & Applets:**
+  * MCP servers can now display rich, interactive UI applets directly inside Chat and be connected as dedicated steps inside **SmartPipes** workflows.
+
+### 🛠 Improvements
+
+* **Significantly Faster Application Startup:**
+  * Dramatically reduced launch times so YPipe opens and becomes ready to use much faster—even with multiple MCP integrations installed.
+* **Web Mode Chat History & Navigation:**
+  * Added a **New Chat** button and a collapsible chat history sidebar in Web Mode that preserves your active agent and KnowledgeModule, while keeping the native desktop view clean.
+* **Faster Concurrent Local Inference:**
+  * Enabled parallel processing slots in `llama.cpp` so simultaneous chat, streaming, and background requests remain responsive.
+* **KnowledgeModule Organization & Discovery:**
+  * Added hierarchical domain categories, faster parallel discovery crawling that skips already-known sources, structured review layers, and an open-license clinical drug-interaction KnowledgeModule.
+* **Sharper Neuro-Symbolic Tool Tracking:**
+  * Refined how the **ypipe Manifold Engine** tracks multi-step tool executions and prior conversation context for more reliable, repeatable answers.
+
+### 🐛 Bug Fixes
+
+* **Clean Application Shutdown (No Lingering Background Processes):**
+  * Fixed an issue where child MCP server processes could remain running in the background after closing YPipe (causing macOS to show "Running in Background" in the Dock).
+* **Live Studio & UI Polish:**
+  * Fixed clipped popovers in the live studio toolbar, improved video viewport sizing and fullscreen behavior, and cleaned up UI details for smaller models.
+* **Headless & Large Module Stability:**
+  * Disabled the desktop log window appender in headless mode, fixed auto-confirm settings in the KnowledgeBase crawl queue, and raised YAML loader limits to handle larger KnowledgeModules smoothly.
+
+### 📦 Upgrade Notes
+
+* Existing `2.1.1` installations upgrade seamlessly—the new **Augmented Vision MCP** blueprint is immediately available in the **Couplings** catalog.
+
 ## [2.1.1] - Faster Shared ONNX Runtime, Upgraded Neuro-Symbolic Models & Scoped Sub-Intents
 
 YPipe 2.1.1 significantly reduces memory usage and latency through **process-wide shared ONNX model caching** and **batched NLI checks**, upgrades the bundled **YNST** and **ModernBERT-NLI** neuro-symbolic models, and adds **scoped KnowledgeModule sub-intents and trigger conditions** for sharper reasoning and suggestions.
