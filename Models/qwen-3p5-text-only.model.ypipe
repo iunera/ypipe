@@ -5,6 +5,7 @@ metadata:
   namespace: system
 spec:
   chat-dialect: qwen3p5
+  context-window-max: 32768
   label: "[XS][LLM] 800M Qwen 3.5"
   num-experts: 1
   parameter-size-label: 0p8b

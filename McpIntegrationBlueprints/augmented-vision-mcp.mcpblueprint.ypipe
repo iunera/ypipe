@@ -1,0 +1,159 @@
+apiVersion: "ypipe.com/v2"
+kind: "McpIntegrationBlueprint"
+metadata:
+  name: "augmented-vision-mcp"
+  namespace: "vision"
+spec:
+  displayName: "Augmented Vision MCP (Multi-Layer Sensing, AR Studio & Virtual Webcam)"
+  description: "100% local in-memory real-time computer vision, analytics & AR video studio research prototype MCP server (OpenCV + MediaPipe) for YPipe, Claude & Cursor: contactless rPPG heart rate & stress HUD, live silent lip reading (non-commercial research model opt-in), people/vehicle tripwire counting, Screen Co-Pilot, visual trigger alerts, 3D avatar head, face-swap puppeteering, neon air-drawing, gesture rocket launcher, privacy auto-blur, virtual webcam & MP4 recording. GDPR Art. 9 & EU AI Act Art. 5(1)(f) compliant."
+  source: "https://github.com/realtime-mcp/augmented-vision-mcp"
+  configurationSchema: null
+  mcpConfig:
+    type: "stdio"
+    command: "uvx"
+    args:
+      - "--from"
+      - "git+https://github.com/realtime-mcp/augmented-vision-mcp.git"
+      - "augmented-vision-mcp"
+    env:
+      STREAM_VIEWER_MODE: "ypipe"
+      PYTHONUNBUFFERED: "1"
+    url: null
+    headers: null
+  disabledTools: null
+  suggestions:
+    - id: "augmented-vision-biometrics"
+      title: "Live Biometrics & Stress HUD"
+      label: "Open webcam or screen feed with contactless heart rate & stress monitoring"
+      actionType: "external-browser"
+      action: |
+        Open my video feed with the biometrics layer to monitor heart rate and stress in real time.
+    - id: "augmented-vision-lip-reading"
+      title: "Live Lip Reading (Research Prototype)"
+      label: "Open video feed with real-time ONNX lip reading and live transcript collection"
+      actionType: "external-browser"
+      action: |
+        Open my video feed with the lip_reading layer to collect spoken words in real time.
+    - id: "augmented-vision-screen-copilot"
+      title: "Live Screen Co-Pilot (Part of Screen)"
+      label: "Watch a cropped Part of Screen region and summarize changes live"
+      actionType: "external-browser"
+      action: |
+        Open my video feed with the screen_copilot layer to summarize notable changes and errors.
+    - id: "augmented-vision-face-puppet"
+      title: "Live Photo Face-Swap Puppeteering"
+      label: "Swap your live webcam or cropped screen video onto any portrait photo"
+      actionType: "external-browser"
+      action: |
+        Open my video feed with the face_puppet layer on my webcam feed.
+    - id: "augmented-vision-rocket-launcher"
+      title: "Gesture Rocket Launcher — Happy 2027 & Confetti (Multi-Person)"
+      label: "Multiple people make a closed fist to charge, then pop hand open to shoot rockets that burst into Happy 2027 & confetti"
+      actionType: "external-browser"
+      action: |
+        Open my video feed with the rocket_launcher layer on my webcam.
+  streamProducers:
+    - id: "augmented-vision-telemetry"
+      description: "Multi-feed additive vision & studio telemetry (biometrics, lip_candidates, object_counts, screen_change, visual_trigger, avatar_pose, alerts)."
+      startedByTools:
+        - "open_video_feed"
+      protocols:
+        - "sse"
+        - "ndjson"
+        - "cloudevents"
+      eventTypes:
+        - "telemetry"
+        - "lip_candidates"
+        - "object_counts"
+        - "screen_change"
+        - "visual_trigger"
+        - "avatar_pose"
+        - "alert"
+        - "session_stopped"
+  applets:
+    - id: "lip-decoder"
+      displayName: "Live Lip-Reading Transcript Applet (Research Prototype)"
+      description: "Multi-instance per-feed Applet consuming lip_candidates over SSE and collecting ONNX top-1 lip-reading transcripts live (optional LLM rescoring via LIP_APPLET_LLM_ENABLED=true)."
+      isolation: "PER_USER"
+      lifecycle: "BROWSER_BOUND"
+      runtime:
+        command: "uvx"
+        args:
+          - "--from"
+          - "git+https://github.com/realtime-mcp/augmented-vision-mcp.git"
+          - "augmented-vision-lip-applet"
+        env:
+          PYTHONUNBUFFERED: "1"
+        healthPath: "/health"
+        startupTimeoutSeconds: 20
+        idleTtlSeconds: 45
+      ui:
+        slot: "VIDEO_FOOTER"
+        resourceUri: "ui://realtime-vision/lip-subtitles.html"
+        matchTools:
+          - "open_video_feed"
+        defaultHeightPx: 175
+      smartpipe:
+        enabled: true
+        processPath: "/v1/process"
+      reactive:
+        multiInstance: true
+        bindPath: "/v1/bind-stream"
+        statusPath: "/health"
+        consumes:
+          protocols:
+            - "sse"
+          eventTypes:
+            - "lip_candidates"
+        emits:
+          protocol: "sse"
+          eventTypes:
+            - "subtitle"
+          forwardToEventIngress: false
+      capabilities:
+        sideEffect: "READ_SENSOR"
+        llmAccess: true
+        mcpToolAccess: false
+    - id: "screen-copilot"
+      displayName: "Live Screen Co-Pilot (Change-Triggered Commentary)"
+      description: "Multi-instance per-feed Applet consuming screen_change deltas over SSE and streaming local LLM summaries."
+      isolation: "PER_USER"
+      lifecycle: "BROWSER_BOUND"
+      runtime:
+        command: "uvx"
+        args:
+          - "--from"
+          - "git+https://github.com/realtime-mcp/augmented-vision-mcp.git"
+          - "augmented-vision-screen-copilot-applet"
+        env:
+          PYTHONUNBUFFERED: "1"
+        healthPath: "/health"
+        startupTimeoutSeconds: 20
+        idleTtlSeconds: 45
+      ui:
+        slot: "VIDEO_FOOTER"
+        resourceUri: "ui://realtime-vision/screen-copilot.html"
+        matchTools:
+          - "open_video_feed"
+        defaultHeightPx: 165
+      smartpipe:
+        enabled: true
+        processPath: "/v1/process"
+      reactive:
+        multiInstance: true
+        bindPath: "/v1/bind-stream"
+        statusPath: "/health"
+        consumes:
+          protocols:
+            - "sse"
+          eventTypes:
+            - "screen_change"
+        emits:
+          protocol: "sse"
+          eventTypes:
+            - "subtitle"
+          forwardToEventIngress: false
+      capabilities:
+        sideEffect: "READ_SENSOR"
+        llmAccess: true
+        mcpToolAccess: false
